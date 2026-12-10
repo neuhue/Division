@@ -1,0 +1,57 @@
+{
+  "format": "division-manifest@1",
+  "library": "Division fixture: basic",
+  "version": 1,
+  "exportedAt": "2026-12-06T00:00:00.000Z",
+  "count": 3,
+  "components": [
+    {
+      "id": "1:1",
+      "key": "fixture-key-button-large",
+      "name": "Button",
+      "set": "Button",
+      "variant": {
+        "Size": "Large",
+        "State": "Default"
+      },
+      "page": "Components",
+      "svg": "assets/components/button--size-large-state-default-1_1.svg",
+      "thumb": "assets/components/button--size-large-state-default-1_1.png",
+      "width": 132,
+      "height": 44,
+      "hash": "06623918",
+      "changedInVersion": 1
+    },
+    {
+      "id": "1:2",
+      "key": "fixture-key-button-small",
+      "name": "Button",
+      "set": "Button",
+      "variant": {
+        "Size": "Small",
+        "State": "Hover"
+      },
+      "page": "Components",
+      "svg": "assets/components/button--size-small-state-hover-1_2.svg",
+      "thumb": "assets/components/button--size-small-state-hover-1_2.png",
+      "width": 96,
+      "height": 32,
+      "hash": "fa4fcb97",
+      "changedInVersion": 1
+    },
+    {
+      "id": "2:1",
+      "key": "fixture-key-avatar",
+      "name": "Avatar",
+      "set": null,
+      "variant": null,
+      "page": "Identity",
+      "svg": "assets/identity/avatar-2_1.svg",
+      "thumb": "assets/identity/avatar-2_1.png",
+      "width": 48,
+      "height": 48,
+      "hash": "dc3afca4",
+      "changedInVersion": 1
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/neuhue/Division/schema/division-manifest-2.schema.json",
+  "title": "Division manifest, format 2 (draft)",
+  "description": "DRAFT (ADR-0006). Format 1 plus the library's variables and styles as read-only data. Produced only when 'Include variables and styles (experimental)' is ticked in the Division Exporter. Components are unchanged from format 1. Nothing here is applied in Cavalry yet.",
+  "type": "object",
+  "required": [
+    "format",
+    "library",
+    "version",
+    "exportedAt",
+    "count",
+    "components",
+    "variables",
+    "styles"
+  ],
+  "properties": {
+    "format": {
+      "description": "Format id. Consumers check this first.",
+      "const": "division-manifest@2"
+    },
+    "library": {
+      "description": "Name of the Figma library file.",
+      "type": "string"
+    },
+    "version": {
+      "description": "Export number. Goes up by one each export.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "exportedAt": {
+      "description": "When the export ran, ISO 8601 UTC (Date.toISOString()).",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "count": {
+      "description": "Number of entries in components.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "variables": {
+      "description": "Local variables of the library, from the Figma Plugin API (figma.variables). Collections and variables hidden from publishing are left out.",
+      "type": "object",
+      "required": [
+        "collections",
+        "variables"
+      ],
+      "properties": {
+        "collections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variableCollection"
+          }
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variable"
+          }
+        }
+      }
+    },
+    "styles": {
+      "description": "Local paint, text, effect and grid styles. Names starting with _ or . (private) are left out.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/style"
+      }
+    }
+  },
+  "$defs": {
+    "assetPath": {
+      "description": "Path inside the cache, under assets/. Forward slashes; no '..' segments.",
+      "type": "string",
+      "pattern": "^assets/(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "id",
+        "key",
+        "name",
+        "set",
+        "variant",
+        "page",
+        "svg",
+        "thumb",
+        "width",
+        "height",
+        "hash",
+        "changedInVersion"
+      ],
+      "properties": {
+        "id": {
+          "description": "Figma node id, e.g. 12:345.",
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "description": "Figma component key (stable across files).",
+          "type": "string"
+        },
+        "name": {
+          "description": "Component name, or the set name for a variant.",
+          "type": "string",
+          "minLength": 1
+        },
+        "set": {
+          "description": "Component set name, or null for a standalone component.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variant": {
+          "description": "Variant properties (e.g. Size: Large), or null for a standalone component.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "page": {
+          "description": "Figma page the component lives on.",
+          "type": "string"
+        },
+        "svg": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/assetPath"
+            },
+            {
+              "pattern": "\\.svg$"
+            }
+          ]
+        },
+        "thumb": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/assetPath"
+            },
+            {
+              "pattern": "\\.png$"
+            }
+          ]
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hash": {
+          "description": "Exporter's FNV-1a hash of the SVG text.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}$"
+        },
+        "changedInVersion": {
+          "description": "Library version in which this component last changed.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "variableCollection": {
+      "type": "object",
+      "required": [
+        "id",
+        "key",
+        "name",
+        "modes",
+        "defaultModeId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "modeId",
+              "name"
+            ],
+            "properties": {
+              "modeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "defaultModeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "variable": {
+      "type": "object",
+      "required": [
+        "id",
+        "key",
+        "name",
+        "collectionId",
+        "resolvedType",
+        "valuesByMode"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collectionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolvedType": {
+          "enum": [
+            "BOOLEAN",
+            "COLOR",
+            "FLOAT",
+            "STRING"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "valuesByMode": {
+          "description": "Mode id to value: a number, string, boolean, colour {r,g,b,a} (0 to 1), or an alias {type: VARIABLE_ALIAS, id}.",
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "object"
+            ]
+          }
+        }
+      }
+    },
+    "style": {
+      "type": "object",
+      "required": [
+        "id",
+        "key",
+        "name",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "PAINT",
+            "TEXT",
+            "EFFECT",
+            "GRID"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "paints": {
+          "type": "array"
+        },
+        "effects": {
+          "type": "array"
+        },
+        "layoutGrids": {
+          "type": "array"
+        },
+        "fontName": {
+          "type": "object",
+          "required": [
+            "family",
+            "style"
+          ],
+          "properties": {
+            "family": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "fontSize": {
+          "type": "number"
+        },
+        "letterSpacing": {
+          "type": "object"
+        },
+        "lineHeight": {
+          "type": "object"
+        },
+        "paragraphSpacing": {
+          "type": "number"
+        },
+        "textCase": {
+          "type": "string"
+        },
+        "textDecoration": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

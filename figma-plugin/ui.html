@@ -1,0 +1,179 @@
+<style>
+  body { font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Inter", sans-serif; margin: 16px; color: #1e1e1e; }
+  h1 { font-size: 13px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; color: #666; }
+  button { font: inherit; padding: 8px 12px; border-radius: 6px; border: 1px solid #d0d0d0; background: #fff; cursor: pointer; }
+  button.primary { background: #0d0d0d; color: #fff; border-color: #0d0d0d; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  label { display: flex; gap: 6px; align-items: center; margin: 8px 0 12px; color: #444; }
+  label.stack { flex-direction: column; align-items: stretch; gap: 4px; margin: 0 0 8px; }
+  input[type="text"] { font: 11px/1.4 ui-monospace, Menlo, monospace; padding: 6px; border: 1px solid #d0d0d0; border-radius: 4px; }
+  progress { width: 100%; height: 6px; margin-top: 12px; accent-color: #0d0d0d; }
+  #status { margin-top: 8px; min-height: 36px; white-space: pre-wrap; }
+  .err { color: #c0392b; }
+  [hidden] { display: none !important; }
+</style>
+
+<h1>Division Exporter</h1>
+<p>Run this in your library file after you publish. Sends changed components to Cavalry.</p>
+<label class="stack">Bridge token (printed by the bridge in Terminal; paste once)
+  <input type="text" id="token" spellcheck="false" autocomplete="off" placeholder="Paste token here" />
+</label>
+<label><input type="checkbox" id="force" /> Re-export everything</label>
+<label><input type="checkbox" id="data" /> Include variables and styles (experimental)</label>
+<button class="primary" id="go">Export to Division</button>
+<button id="cancel" hidden>Cancel</button>
+<button id="close">Close</button>
+<progress id="bar" hidden></progress>
+<div id="status"></div>
+
+<script>
+  const BRIDGE = "http://localhost:7777";
+  const START_HELP = "To start it: open Terminal, go to your Division folder and run\n  node bridge/server.mjs\nLeave that window open, then press Export again.";
+  const status = document.getElementById("status");
+  const bar = document.getElementById("bar");
+  const tokenInput = document.getElementById("token");
+  const goBtn = document.getElementById("go");
+  const cancelBtn = document.getElementById("cancel");
+
+  // The token is kept in figma.clientStorage (code.js), on this computer only.
+  parent.postMessage({ pluginMessage: { type: "get-token" } }, "*");
+  tokenInput.onchange = () => parent.postMessage({ pluginMessage: { type: "set-token", token: tokenInput.value.trim() } }, "*");
+
+  // Remembered on this computer, so the manifest format doesn't flip between runs.
+  document.getElementById("data").onchange = (e) =>
+    parent.postMessage({ pluginMessage: { type: "set-include-data", value: e.target.checked } }, "*");
+
+  let running = false;
+  let cancelled = false;
+  let inFlight = null; // AbortController of the current request
+
+  function setRunning(on) {
+    running = on;
+    goBtn.disabled = on;
+    tokenInput.disabled = on;
+    cancelBtn.hidden = !on;
+    cancelBtn.disabled = false;
+    bar.hidden = !on;
+  }
+  // done/total known: a filling bar; otherwise an indeterminate one.
+  function progress(text, done, total) {
+    status.className = "";
+    status.textContent = text;
+    if (total) { bar.max = total; bar.value = done; } else { bar.removeAttribute("value"); }
+  }
+  function finish(text, isError) {
+    setRunning(false);
+    status.className = isError ? "err" : "";
+    status.textContent = text;
+  }
+  const fail = (text) => finish(text, true);
+
+  // Is the bridge running, and does it take our token? Asked before any work.
+  async function checkBridge(token) {
+    let res;
+    try {
+      res = await fetch(BRIDGE + "/health", { headers: { "X-Division-Token": token } });
+    } catch (e) {
+      return "The Division bridge isn't running, so there's nowhere to send the export.\n\n" + START_HELP;
+    }
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok || !data.ok) return `Something answered on port 7777, but it isn't the Division bridge (status ${res.status}).\n\n` + START_HELP;
+    if (!data.tokenOk) return "The bridge is running but didn't accept the token.\nCopy the token line the bridge printed in Terminal and paste it above.";
+    return null;
+  }
+
+  // POSTs JSON to the bridge; throws an Error with a plain-language message.
+  async function bridge(route, body, token) {
+    let res;
+    inFlight = new AbortController();
+    try {
+      res = await fetch(BRIDGE + route, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Division-Token": token },
+        body: JSON.stringify(body),
+        signal: inFlight.signal,
+      });
+    } catch (e) {
+      if (cancelled) throw new Error("Cancelled");
+      throw new Error("Lost touch with the Division bridge partway through. Is it still running?\n\n" + START_HELP);
+    } finally {
+      inFlight = null;
+    }
+    if (res.status === 401) throw new Error("The bridge didn't accept the token.\nCopy the token the bridge printed in Terminal and paste it above.");
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (res.status === 413) throw new Error("One part of the export was too big for the bridge. " + (data.error || ""));
+    if (!res.ok) throw new Error(`Bridge answered ${res.status}. ${data.error || ""}`);
+    return data;
+  }
+
+  goBtn.onclick = async () => {
+    if (running) return;
+    const token = tokenInput.value.trim();
+    if (!token) return fail("Paste the bridge token first.\nStart the bridge (node bridge/server.mjs) and copy the token it prints.");
+    setRunning(true);
+    cancelled = false;
+    progress("Checking the bridge…");
+    const problem = await checkBridge(token);
+    if (problem) return fail(problem);
+    if (cancelled) return finish("Cancelled. Nothing was changed.");
+    parent.postMessage({ pluginMessage: { type: "export", force: document.getElementById("force").checked, includeData: document.getElementById("data").checked } }, "*");
+  };
+  cancelBtn.onclick = () => {
+    cancelled = true;
+    cancelBtn.disabled = true;
+    progress("Cancelling…");
+    parent.postMessage({ pluginMessage: { type: "cancel" } }, "*");
+    if (inFlight) inFlight.abort();
+  };
+  document.getElementById("close").onclick = () => parent.postMessage({ pluginMessage: { type: "close" } }, "*");
+
+  const PHASES = { data: "Reading variables and styles", collect: "Finding components", check: "Checking component", thumbs: "Rendering thumbnail" };
+
+  onmessage = async (event) => {
+    const msg = event.data.pluginMessage;
+    if (!msg) return;
+    if (msg.type === "token") {
+      tokenInput.value = msg.token || "";
+      document.getElementById("data").checked = Boolean(msg.includeData);
+    }
+    if (msg.type === "progress" && !cancelled) {
+      const label = PHASES[msg.phase] || "Working";
+      progress(msg.total ? `${label} ${msg.done + 1} of ${msg.total}…` : `${label}…`, msg.done, msg.total);
+    }
+    if (msg.type === "cancelled") finish("Cancelled. Nothing was changed.");
+    if (msg.type === "up-to-date") {
+      finish(`Nothing changed since version ${msg.version} (${msg.count} components). Nothing was sent.`);
+    }
+    if (msg.type === "error") fail(msg.message);
+    if (msg.type === "send") {
+      if (cancelled) return finish("Cancelled. Nothing was changed.");
+      const token = tokenInput.value.trim();
+      const total = msg.parts.length;
+      let batch = null;
+      try {
+        progress("Starting export…");
+        batch = (await bridge("/export/batch", {}, token)).batch;
+        for (let i = 0; i < total; i++) {
+          if (cancelled) throw new Error("Cancelled");
+          progress(`Sending part ${i + 1} of ${total} (${msg.changed} changed, ${msg.manifest.count} total)…`, i, total);
+          await bridge(`/export/batch/${batch}/files`, { files: msg.parts[i] }, token);
+        }
+        if (cancelled) throw new Error("Cancelled");
+        progress("Saving the library…", total, total);
+        cancelBtn.disabled = true; // past this point the bridge finishes the job
+        await bridge(`/export/batch/${batch}/commit`, { manifest: msg.manifest }, token);
+      } catch (e) {
+        // Throw away whatever reached the bridge, so nothing changes.
+        if (batch) bridge(`/export/batch/${batch}/cancel`, {}, token).catch(() => {});
+        return cancelled ? finish("Cancelled. Nothing was changed.") : fail(e.message);
+      }
+      parent.postMessage({ pluginMessage: { type: "sent" } }, "*");
+      finish(msg.bumped
+        ? `Done. Version ${msg.manifest.version}: ${msg.changed} changed, ${msg.removed} removed, ${msg.manifest.count} total.`
+        : `Done. Re-sent all files; nothing changed, so it's still version ${msg.manifest.version}.`);
+    }
+  };
+</script>

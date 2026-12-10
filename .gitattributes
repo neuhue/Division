@@ -1,0 +1,6 @@
+# Keep LF line endings on every system, so a Windows clone matches what the
+# tests and the panel expect. Git still detects binary files (PNGs) itself.
+* text=auto eol=lf
+
+# Fixture bytes are hashed; never convert line endings.
+fixtures/** -text

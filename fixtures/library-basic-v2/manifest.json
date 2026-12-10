@@ -1,0 +1,236 @@
+{
+  "format": "division-manifest@2",
+  "library": "Division fixture: basic",
+  "version": 1,
+  "exportedAt": "2026-12-06T00:00:00.000Z",
+  "count": 3,
+  "components": [
+    {
+      "id": "1:1",
+      "key": "fixture-key-button-large",
+      "name": "Button",
+      "set": "Button",
+      "variant": {
+        "Size": "Large",
+        "State": "Default"
+      },
+      "page": "Components",
+      "svg": "assets/components/button--size-large-state-default-1_1.svg",
+      "thumb": "assets/components/button--size-large-state-default-1_1.png",
+      "width": 132,
+      "height": 44,
+      "hash": "06623918",
+      "changedInVersion": 1
+    },
+    {
+      "id": "1:2",
+      "key": "fixture-key-button-small",
+      "name": "Button",
+      "set": "Button",
+      "variant": {
+        "Size": "Small",
+        "State": "Hover"
+      },
+      "page": "Components",
+      "svg": "assets/components/button--size-small-state-hover-1_2.svg",
+      "thumb": "assets/components/button--size-small-state-hover-1_2.png",
+      "width": 96,
+      "height": 32,
+      "hash": "fa4fcb97",
+      "changedInVersion": 1
+    },
+    {
+      "id": "2:1",
+      "key": "fixture-key-avatar",
+      "name": "Avatar",
+      "set": null,
+      "variant": null,
+      "page": "Identity",
+      "svg": "assets/identity/avatar-2_1.svg",
+      "thumb": "assets/identity/avatar-2_1.png",
+      "width": 48,
+      "height": 48,
+      "hash": "dc3afca4",
+      "changedInVersion": 1
+    }
+  ],
+  "variables": {
+    "collections": [
+      {
+        "id": "VariableCollectionId:5:1",
+        "key": "9d1c0c2e5b7a4f3e",
+        "name": "Colors",
+        "defaultModeId": "5:0",
+        "modes": [
+          {
+            "modeId": "5:0",
+            "name": "Light"
+          },
+          {
+            "modeId": "5:1",
+            "name": "Dark"
+          }
+        ]
+      }
+    ],
+    "variables": [
+      {
+        "id": "VariableID:5:2",
+        "key": "a1b2c3d4",
+        "name": "focus/ring",
+        "collectionId": "VariableCollectionId:5:1",
+        "resolvedType": "COLOR",
+        "description": "Outer focus ring",
+        "scopes": [
+          "EFFECT_COLOR"
+        ],
+        "valuesByMode": {
+          "5:0": {
+            "r": 0.87451,
+            "g": 0.337255,
+            "b": 0.231373,
+            "a": 1
+          },
+          "5:1": {
+            "r": 0.87451,
+            "g": 0.337255,
+            "b": 0.231373,
+            "a": 1
+          }
+        }
+      },
+      {
+        "id": "VariableID:5:3",
+        "key": "e5f6a7b8",
+        "name": "surface/default",
+        "collectionId": "VariableCollectionId:5:1",
+        "resolvedType": "COLOR",
+        "description": "",
+        "scopes": [
+          "ALL_FILLS"
+        ],
+        "valuesByMode": {
+          "5:0": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "5:1": {
+            "r": 0.043,
+            "g": 0.063,
+            "b": 0.071,
+            "a": 1
+          }
+        }
+      },
+      {
+        "id": "VariableID:5:4",
+        "key": "c9d0e1f2",
+        "name": "button/background",
+        "collectionId": "VariableCollectionId:5:1",
+        "resolvedType": "COLOR",
+        "description": "",
+        "scopes": [
+          "ALL_FILLS"
+        ],
+        "valuesByMode": {
+          "5:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:5:3"
+          },
+          "5:1": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:5:3"
+          }
+        }
+      },
+      {
+        "id": "VariableID:5:5",
+        "key": "0a1b2c3d",
+        "name": "radius/sm",
+        "collectionId": "VariableCollectionId:5:1",
+        "resolvedType": "FLOAT",
+        "description": "",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "valuesByMode": {
+          "5:0": 2,
+          "5:1": 2
+        }
+      }
+    ]
+  },
+  "styles": [
+    {
+      "id": "S:1a2b,5:10",
+      "key": "1a2b",
+      "name": "Brand/Primary",
+      "type": "PAINT",
+      "description": "",
+      "paints": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0.043,
+            "g": 0.063,
+            "b": 0.071
+          }
+        }
+      ]
+    },
+    {
+      "id": "S:3c4d,5:11",
+      "key": "3c4d",
+      "name": "Body/Medium",
+      "type": "TEXT",
+      "description": "",
+      "fontName": {
+        "family": "Inter",
+        "style": "Medium"
+      },
+      "fontSize": 14,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "paragraphSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE"
+    },
+    {
+      "id": "S:5e6f,5:12",
+      "key": "5e6f",
+      "name": "Focus ring",
+      "type": "EFFECT",
+      "description": "",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0.87451,
+            "g": 0.337255,
+            "b": 0.231373,
+            "a": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "radius": 0,
+          "spread": 4,
+          "showShadowBehindNode": false
+        }
+      ]
+    }
+  ]
+}

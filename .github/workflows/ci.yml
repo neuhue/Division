@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Bridge, contract and panel-helper tests
+        run: npm test
+
+  windows:
+    name: Windows (tests + installer)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Bridge, contract and panel-helper tests
+        run: npm test
+      - name: Installer dry run
+        shell: pwsh
+        run: scripts/install-panel.ps1 -DryRun -ScriptsDir "$env:RUNNER_TEMP\Cavalry\Scripts"
+      - name: Installer into a temp Scripts folder
+        shell: pwsh
+        run: |
+          $dir = "$env:RUNNER_TEMP\Cavalry\Scripts"
+          scripts/install-panel.ps1 -ScriptsDir $dir
+          if (-not (Test-Path "$dir\Division.js")) { throw "Division.js was not installed" }
+          node scripts/check-settings.mjs "$dir\Division_assets\settings.json" "$env:GITHUB_WORKSPACE\cache"
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Syntax, paths, secrets, shellcheck
+        run: scripts/lint.sh
+
+  schema:
+    name: Schema cross-check (ajv)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      # The bridge uses its own small validator (no dependencies). Here a full
+      # JSON Schema implementation checks the schema and the fixtures too, so
+      # the two can't quietly disagree.
+      # Fixtures ending in -v2 are division-manifest@2 (draft); the rest are @1.
+      - name: Validate @1 fixtures with ajv
+        run: npx --yes ajv-cli@5.0.0 validate --spec=draft2020 --strict=false -s schema/division-manifest-1.schema.json -d "fixtures/!(*-v2)/manifest.json"
+      - name: Validate @2 fixtures with ajv
+        run: npx --yes ajv-cli@5.0.0 validate --spec=draft2020 --strict=false -s schema/division-manifest-2.schema.json -d "fixtures/*-v2/manifest.json"

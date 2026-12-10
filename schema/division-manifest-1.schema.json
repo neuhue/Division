@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/neuhue/Division/schema/division-manifest-1.schema.json",
+  "title": "Division manifest, format 1",
+  "description": "The contract between the Division Exporter (Figma), the bridge and the Cavalry panel. See docs/adr/0003-manifest-contract.md. Extra optional fields are allowed (additive changes need no format bump); removing or changing a field needs division-manifest@2.",
+  "type": "object",
+  "required": ["format", "library", "version", "exportedAt", "count", "components"],
+  "properties": {
+    "format": {
+      "description": "Format id. Consumers check this first.",
+      "const": "division-manifest@1"
+    },
+    "library": {
+      "description": "Name of the Figma library file.",
+      "type": "string"
+    },
+    "version": {
+      "description": "Export number. Goes up by one each export.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "exportedAt": {
+      "description": "When the export ran, ISO 8601 UTC (Date.toISOString()).",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "count": {
+      "description": "Number of entries in components.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "components": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/component" }
+    }
+  },
+  "$defs": {
+    "assetPath": {
+      "description": "Path inside the cache, under assets/. Forward slashes; no '..' segments.",
+      "type": "string",
+      "pattern": "^assets/(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+    },
+    "component": {
+      "type": "object",
+      "required": ["id", "key", "name", "set", "variant", "page", "svg", "thumb", "width", "height", "hash", "changedInVersion"],
+      "properties": {
+        "id": { "description": "Figma node id, e.g. 12:345.", "type": "string", "minLength": 1 },
+        "key": { "description": "Figma component key (stable across files).", "type": "string" },
+        "name": { "description": "Component name, or the set name for a variant.", "type": "string", "minLength": 1 },
+        "set": { "description": "Component set name, or null for a standalone component.", "type": ["string", "null"] },
+        "variant": {
+          "description": "Variant properties (e.g. Size: Large), or null for a standalone component.",
+          "type": ["object", "null"],
+          "additionalProperties": { "type": "string" }
+        },
+        "page": { "description": "Figma page the component lives on.", "type": "string" },
+        "svg": { "allOf": [{ "$ref": "#/$defs/assetPath" }, { "pattern": "\\.svg$" }] },
+        "thumb": { "allOf": [{ "$ref": "#/$defs/assetPath" }, { "pattern": "\\.png$" }] },
+        "width": { "type": "number", "minimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "hash": { "description": "Exporter's FNV-1a hash of the SVG text.", "type": "string", "pattern": "^[0-9a-f]{8}$" },
+        "changedInVersion": { "description": "Library version in which this component last changed.", "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

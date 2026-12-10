@@ -1,0 +1,241 @@
+{
+  "format": "division-manifest@1",
+  "library": "Division demo library",
+  "version": 1,
+  "exportedAt": "2026-12-07T00:00:00.000Z",
+  "count": 15,
+  "components": [
+    {
+      "id": "1:1",
+      "key": "demo-key-button--size-large-style-primary-1_1",
+      "name": "Button",
+      "set": "Button",
+      "variant": {
+        "Size": "Large",
+        "Style": "Primary"
+      },
+      "page": "Components",
+      "svg": "assets/components/button--size-large-style-primary-1_1.svg",
+      "thumb": "assets/components/button--size-large-style-primary-1_1.png",
+      "width": 132,
+      "height": 44,
+      "hash": "c923481b",
+      "changedInVersion": 1
+    },
+    {
+      "id": "1:2",
+      "key": "demo-key-button--size-large-style-secondary-1_2",
+      "name": "Button",
+      "set": "Button",
+      "variant": {
+        "Size": "Large",
+        "Style": "Secondary"
+      },
+      "page": "Components",
+      "svg": "assets/components/button--size-large-style-secondary-1_2.svg",
+      "thumb": "assets/components/button--size-large-style-secondary-1_2.png",
+      "width": 132,
+      "height": 44,
+      "hash": "33f8fd7b",
+      "changedInVersion": 1
+    },
+    {
+      "id": "1:3",
+      "key": "demo-key-button--size-small-style-primary-1_3",
+      "name": "Button",
+      "set": "Button",
+      "variant": {
+        "Size": "Small",
+        "Style": "Primary"
+      },
+      "page": "Components",
+      "svg": "assets/components/button--size-small-style-primary-1_3.svg",
+      "thumb": "assets/components/button--size-small-style-primary-1_3.png",
+      "width": 96,
+      "height": 32,
+      "hash": "85800990",
+      "changedInVersion": 1
+    },
+    {
+      "id": "1:4",
+      "key": "demo-key-button--size-small-style-secondary-1_4",
+      "name": "Button",
+      "set": "Button",
+      "variant": {
+        "Size": "Small",
+        "Style": "Secondary"
+      },
+      "page": "Components",
+      "svg": "assets/components/button--size-small-style-secondary-1_4.svg",
+      "thumb": "assets/components/button--size-small-style-secondary-1_4.png",
+      "width": 96,
+      "height": 32,
+      "hash": "b19060b0",
+      "changedInVersion": 1
+    },
+    {
+      "id": "2:1",
+      "key": "demo-key-tag--tone-info-2_1",
+      "name": "Tag",
+      "set": "Tag",
+      "variant": {
+        "Tone": "Info"
+      },
+      "page": "Components",
+      "svg": "assets/components/tag--tone-info-2_1.svg",
+      "thumb": "assets/components/tag--tone-info-2_1.png",
+      "width": 72,
+      "height": 24,
+      "hash": "73271a27",
+      "changedInVersion": 1
+    },
+    {
+      "id": "2:2",
+      "key": "demo-key-tag--tone-success-2_2",
+      "name": "Tag",
+      "set": "Tag",
+      "variant": {
+        "Tone": "Success"
+      },
+      "page": "Components",
+      "svg": "assets/components/tag--tone-success-2_2.svg",
+      "thumb": "assets/components/tag--tone-success-2_2.png",
+      "width": 72,
+      "height": 24,
+      "hash": "2ec39046",
+      "changedInVersion": 1
+    },
+    {
+      "id": "2:3",
+      "key": "demo-key-tag--tone-warning-2_3",
+      "name": "Tag",
+      "set": "Tag",
+      "variant": {
+        "Tone": "Warning"
+      },
+      "page": "Components",
+      "svg": "assets/components/tag--tone-warning-2_3.svg",
+      "thumb": "assets/components/tag--tone-warning-2_3.png",
+      "width": 72,
+      "height": 24,
+      "hash": "1ae925a4",
+      "changedInVersion": 1
+    },
+    {
+      "id": "3:1",
+      "key": "demo-key-toggle--state-on-3_1",
+      "name": "Toggle",
+      "set": "Toggle",
+      "variant": {
+        "State": "On"
+      },
+      "page": "Components",
+      "svg": "assets/components/toggle--state-on-3_1.svg",
+      "thumb": "assets/components/toggle--state-on-3_1.png",
+      "width": 48,
+      "height": 28,
+      "hash": "8b1124f2",
+      "changedInVersion": 1
+    },
+    {
+      "id": "3:2",
+      "key": "demo-key-toggle--state-off-3_2",
+      "name": "Toggle",
+      "set": "Toggle",
+      "variant": {
+        "State": "Off"
+      },
+      "page": "Components",
+      "svg": "assets/components/toggle--state-off-3_2.svg",
+      "thumb": "assets/components/toggle--state-off-3_2.png",
+      "width": 48,
+      "height": 28,
+      "hash": "dbbfee1e",
+      "changedInVersion": 1
+    },
+    {
+      "id": "4:1",
+      "key": "demo-key-card-4_1",
+      "name": "Card",
+      "set": null,
+      "variant": null,
+      "page": "Components",
+      "svg": "assets/components/card-4_1.svg",
+      "thumb": "assets/components/card-4_1.png",
+      "width": 240,
+      "height": 160,
+      "hash": "c979f471",
+      "changedInVersion": 1
+    },
+    {
+      "id": "5:1",
+      "key": "demo-key-icon-play-5_1",
+      "name": "Icon / Play",
+      "set": null,
+      "variant": null,
+      "page": "Icons",
+      "svg": "assets/icons/icon-play-5_1.svg",
+      "thumb": "assets/icons/icon-play-5_1.png",
+      "width": 24,
+      "height": 24,
+      "hash": "066289d9",
+      "changedInVersion": 1
+    },
+    {
+      "id": "5:2",
+      "key": "demo-key-icon-pause-5_2",
+      "name": "Icon / Pause",
+      "set": null,
+      "variant": null,
+      "page": "Icons",
+      "svg": "assets/icons/icon-pause-5_2.svg",
+      "thumb": "assets/icons/icon-pause-5_2.png",
+      "width": 24,
+      "height": 24,
+      "hash": "f6c2fc14",
+      "changedInVersion": 1
+    },
+    {
+      "id": "5:3",
+      "key": "demo-key-icon-heart-5_3",
+      "name": "Icon / Heart",
+      "set": null,
+      "variant": null,
+      "page": "Icons",
+      "svg": "assets/icons/icon-heart-5_3.svg",
+      "thumb": "assets/icons/icon-heart-5_3.png",
+      "width": 24,
+      "height": 24,
+      "hash": "032445d6",
+      "changedInVersion": 1
+    },
+    {
+      "id": "5:4",
+      "key": "demo-key-icon-star-5_4",
+      "name": "Icon / Star",
+      "set": null,
+      "variant": null,
+      "page": "Icons",
+      "svg": "assets/icons/icon-star-5_4.svg",
+      "thumb": "assets/icons/icon-star-5_4.png",
+      "width": 24,
+      "height": 24,
+      "hash": "67dd1453",
+      "changedInVersion": 1
+    },
+    {
+      "id": "6:1",
+      "key": "demo-key-avatar-6_1",
+      "name": "Avatar",
+      "set": null,
+      "variant": null,
+      "page": "Identity",
+      "svg": "assets/identity/avatar-6_1.svg",
+      "thumb": "assets/identity/avatar-6_1.png",
+      "width": 48,
+      "height": 48,
+      "hash": "dc3afca4",
+      "changedInVersion": 1
+    }
+  ]
+}

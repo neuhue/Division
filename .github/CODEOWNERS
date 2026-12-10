@@ -1,0 +1,5 @@
+# Every PR needs approval from a code owner.
+*                    @neuhue
+/bridge/             @neuhue
+/docs/adr/           @neuhue
+/SECURITY.md         @neuhue
