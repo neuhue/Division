@@ -62,7 +62,7 @@ Set once when the repo goes public (repo page, gear icon next to **About**, and 
 
 - **Description:** `Browse and place your Figma component library inside Cavalry, as editable layers. Built with AI agents.`
 - **Topics:** `cavalry`, `figma`, `figma-plugin`, `design-systems`, `motion-design`, `design-tools`, `ai-assisted-development`
-- **Social preview:** an image 1280 × 640 px (Settings > General > Social preview). Until there's a better one, `docs/media/demo-library.png` placed on a 1280 × 640 canvas works.
+- **Social preview:** an image 1280 × 640 px (Settings > General > Social preview). Use `docs/media/Division-poster.png` (already 1280 × 640).
 - Untick **Packages** and **Deployments** under About, since there are none.
 - **Pin it** on the profile: on github.com/neuhue, click **Customize your pins** and tick Division.
 

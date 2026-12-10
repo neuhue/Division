@@ -6,7 +6,7 @@ Small, made-up component libraries for tests and demos. No proprietary designs.
 | --- | --- |
 | `library-basic/` | 3 components: a `Button` set with 2 variants (page *Components*) and a standalone `Avatar` (page *Identity*). |
 | `library-basic-v2/` | The same components as `division-manifest@2` (draft, [ADR-0006](../docs/adr/0006-manifest-v2-variables-and-styles.md)): adds a light/dark colour collection, aliases, a number variable, and paint, text and effect styles. |
-| `demo-library/` | **Try Division without Figma.** 15 components on 3 pages: `Button` (Size × Style, 4 variants), `Tag` (3 tones), `Toggle` (On, Off) and a `Card` on *Components*; an `Icon / …` folder of 4 icons on *Icons*; an `Avatar` on *Identity*. Shapes only, no text, so nothing depends on fonts. Preview: [docs/media/demo-library.png](../docs/media/demo-library.png). |
+| `demo-library/` | **Try Division without Figma.** 15 components on 3 pages: `Button` (Size × Style, 4 variants), `Tag` (3 tones), `Toggle` (On, Off) and a `Card` on *Components*; an `Icon / …` folder of 4 icons on *Icons*; an `Avatar` on *Identity*. Shapes only, no text, so nothing depends on fonts. |
 
 Each fixture is laid out exactly like the bridge's `cache/` after an export: `manifest.json` plus the
 `assets/` it points to. Paths and `hash` values match what the Division Exporter would produce

@@ -4,7 +4,7 @@
 
 <!-- TODO(John): record a 10-20 second GIF of a component going from Figma to Cavalry, save it as docs/media/demo.gif, and replace the picture below with:
 ![Exporting from Figma, then placing a button in Cavalry](docs/media/demo.gif) -->
-![The demo library that ships with Division](docs/media/demo-library.png)
+![Division: browse a Figma design system in Cavalry and place components in a comp](docs/media/Division-poster.png)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
